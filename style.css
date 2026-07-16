@@ -829,7 +829,7 @@
             border-color: #8a5a6a;
             color: #f0c8d4;
         }
-        /* 表情库标签栏横向滚动（页面显示不全时可左右滑动查看全部） */
+        /* 表情库标签栏：移动端自适应等分宽度，保证“我的/他的/拍一拍/图片”标题始终完整显示 */
         .sticker-tabs {
             overflow-x: auto;
             overflow-y: hidden;
@@ -838,7 +838,10 @@
         }
         .sticker-tabs::-webkit-scrollbar { height: 4px; }
         .sticker-tabs::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
-        .sticker-tab-btn { flex: 0 0 auto; min-width: 64px; }
+        .sticker-tab-btn { flex: 1 1 0%; min-width: 0; }
+        @media (max-width: 360px) {
+            .sticker-tab-btn { padding: 7px 4px; font-size: 12.5px; letter-spacing: 0; }
+        }
         /* 图片分享区 */
         .image-share-area { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; }
         .image-share-area .btn-sm { padding: 10px 16px; font-size: 13px; }
