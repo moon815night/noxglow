@@ -775,7 +775,7 @@
             gap: 10px;
             z-index: 20;
             max-height: 340px;
-            overflow-y: auto;
+            overflow: hidden;
             border: 1px solid #f5ecee;
             transition: background 0.35s ease, border-color 0.35s ease;
         }
@@ -793,6 +793,7 @@
             border-bottom: 1px solid var(--border-subtle);
             padding-bottom: 8px;
             margin-bottom: 4px;
+            flex-shrink: 0;
         }
         .sticker-tab-btn {
             flex: 1;
@@ -842,6 +843,17 @@
         @media (max-width: 360px) {
             .sticker-tab-btn { padding: 7px 4px; font-size: 12.5px; letter-spacing: 0; }
         }
+        /* 表情库内容区：独立滚动（上下/左右），首行标签与底部按钮锁定不动 */
+        #stickerContentArea {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+        #stickerContentArea::-webkit-scrollbar { width: 4px; height: 4px; }
+        #stickerContentArea::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+        #stickerContentArea::-webkit-scrollbar-track { background: transparent; }
         /* 图片分享区 */
         .image-share-area { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; }
         .image-share-area .btn-sm { padding: 10px 16px; font-size: 13px; }
@@ -979,6 +991,7 @@
             justify-content: flex-end;
             margin-top: 6px;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
         .sticker-panel-footer button {
             padding: 6px 14px;
@@ -995,6 +1008,7 @@
             color: #b0a6b4;
             text-align: center;
             margin-top: 4px;
+            flex-shrink: 0;
         }
         body.dark-mode .sticker-hint {
             color: #6a6d78;
@@ -1027,6 +1041,7 @@
             gap: 8px;
             justify-content: center;
             margin-top: 6px;
+            flex-shrink: 0;
         }
         .sticker-batch-actions button {
             padding: 6px 16px;
@@ -1061,6 +1076,7 @@
             font-family: var(--font);
             padding: 4px 0;
             text-align: center;
+            flex-shrink: 0;
         }
         body.dark-mode .sticker-batch-info {
             color: #a0a4b0;
