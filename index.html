@@ -835,6 +835,71 @@
             border-color: #8a5a6a;
             color: #f0c8d4;
         }
+        /* 表情库标签栏横向滚动（页面显示不全时可左右滑动查看全部） */
+        .sticker-tabs {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sticker-tabs::-webkit-scrollbar { height: 4px; }
+        .sticker-tabs::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+        .sticker-tab-btn { flex: 0 0 auto; min-width: 64px; }
+        /* 图片分享区 */
+        .image-share-area { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; }
+        .image-share-area .btn-sm { padding: 10px 16px; font-size: 13px; }
+        .image-share-hint { font-size: 12px; color: #b0a6b4; text-align: center; }
+        body.dark-mode .image-share-hint { color: #787880; }
+        /* 连发预览窗格 */
+        .multisend-panel {
+            position: absolute;
+            bottom: 60px;
+            left: 14px;
+            right: 14px;
+            background: #fffefd;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            padding: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 20;
+            max-height: 340px;
+            overflow-y: auto;
+            border: 1px solid #f5ecee;
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+        body.dark-mode .multisend-panel {
+            background: #282a32;
+            border-color: #383a44;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .multisend-panel.show { display: flex; }
+        .multisend-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+        .multisend-title { font-size: 13px; font-weight: 600; color: var(--text-medium); letter-spacing: 0.3px; }
+        .multisend-close { cursor: pointer; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--icon-btn-bg); color: #9e95a3; font-size: 12px; font-family: var(--font); transition: var(--transition); }
+        .multisend-close:hover { background: #e8dde2; color: #6b606b; }
+        body.dark-mode .multisend-close:hover { background: #3a3c46; color: #c8ccd4; }
+        .multisend-list { display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; padding: 2px; }
+        .multisend-empty { text-align: center; font-size: 12px; color: #b0a6b4; padding: 16px 4px; }
+        body.dark-mode .multisend-empty { color: #787880; }
+        .multisend-item { display: flex; align-items: center; gap: 8px; }
+        .multisend-item-num { font-size: 12px; color: #b0a6b4; min-width: 18px; flex-shrink: 0; }
+        body.dark-mode .multisend-item-num { color: #787880; }
+        .multisend-item-input { flex: 1; min-width: 0; border: 1.5px solid var(--border-input); border-radius: 14px; padding: 8px 12px; font-size: 13.5px; font-family: var(--font); background: #fefafb; color: var(--text-dark); outline: none; transition: var(--transition); }
+        body.dark-mode .multisend-item-input { background: #2a2c34; color: #d0d4dc; }
+        .multisend-item-input:focus { border-color: #f5cdd4; background: #fff; box-shadow: 0 0 0 3px rgba(253, 225, 229, 0.35); }
+        body.dark-mode .multisend-item-input:focus { background: #30323a; border-color: #c07080; box-shadow: 0 0 0 3px rgba(200, 120, 140, 0.3); }
+        .multisend-item-del { cursor: pointer; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--icon-btn-bg); color: #9e95a3; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition); }
+        .multisend-item-del svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+        .multisend-item-del:hover { background: #f5d8dd; color: #c0506a; }
+        body.dark-mode .multisend-item-del:hover { background: #5a3a4a; color: #f0c8d4; }
+        .multisend-add-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border: 1.5px dashed var(--border-input); border-radius: 12px; background: transparent; cursor: pointer; font-size: 13px; font-family: var(--font); color: var(--text-light); transition: var(--transition); }
+        .multisend-add-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .multisend-add-btn:hover { border-color: #f5cdd4; color: #c0506a; background: #fef5f6; }
+        body.dark-mode .multisend-add-btn:hover { border-color: #c07080; color: #f0c8d4; background: #30323a; }
+        .multisend-hint { font-size: 11px; color: #b0a6b4; text-align: center; }
+        body.dark-mode .multisend-hint { color: #787880; }
         .sticker-grid {
             display: flex;
             flex-wrap: wrap;
@@ -4676,13 +4741,19 @@ body.dark-mode .user-letter-content .letter-body p {
         <div class="messages-area" id="messagesArea"><div class="empty-chat" id="emptyState"><div class="empty-illustration"><svg viewBox="0 0 90 90"><path d="M45 12 C48 28, 52 32, 68 35 C52 38, 48 42, 45 58 C42 42, 38 38, 22 35 C38 32, 42 28, 45 12 Z" fill="none" stroke="#b5aab5" stroke-width="1.5" stroke-linejoin="round"/></svg></div><span>开始你们的甜蜜对话吧</span></div></div>
         <div class="input-area" id="inputArea">
             <div class="quote-preview-bar" id="quotePreviewBar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg><span class="quote-preview-text" id="quotePreviewText"></span><button class="quote-preview-close" id="quotePreviewClose" title="取消引用">✕</button></div>
-            <button class="icon-btn" id="btnImage" title="发送图片"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button>
+            <button class="icon-btn" id="btnMultiSend" title="连发"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="8" rx="2"/><rect x="10" y="10" width="11" height="8" rx="2"/></svg></button>
             <button class="icon-btn" id="btnSticker" title="表情与拍一拍"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="7.5" y1="3" x2="6" y2="0.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="3" x2="12" y2="0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16.5" y1="3" x2="18" y2="0.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 9 Q9 8, 10 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 9 Q15 8, 16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14.5 Q10 17, 12 16.5 Q14 16, 15 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             <input type="text" id="messageInput" placeholder="输入消息..." maxlength="2000" autocomplete="off">
             <button class="icon-btn" id="btnSend" title="发送"><svg viewBox="0 0 24 24"><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            <div class="multisend-panel" id="multisendPanel">
+                <div class="multisend-header"><span class="multisend-title">连发预览</span><button class="multisend-close" id="multisendClose" title="关闭连发">✕</button></div>
+                <div class="multisend-list" id="multisendList"></div>
+                <button class="multisend-add-btn" id="multisendAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 添加内容</button>
+                <div class="multisend-hint">添加完成后点击右侧发送按钮一并发出</div>
+            </div>
             <div class="sticker-panel" id="stickerPanel">
-                <div class="sticker-tabs"><button class="sticker-tab-btn active" data-tab="my">我的</button><button class="sticker-tab-btn" data-tab="lover">他的</button><button class="sticker-tab-btn" data-tab="pat">拍一拍</button></div>
-                <div id="stickerContentArea"><div class="sticker-grid" id="stickerGridMy"></div><div class="sticker-grid" id="stickerGridLover" style="display:none;"></div><div id="patQuickListInSticker" style="display:none;"></div></div>
+                <div class="sticker-tabs"><button class="sticker-tab-btn active" data-tab="my">我的</button><button class="sticker-tab-btn" data-tab="lover">他的</button><button class="sticker-tab-btn" data-tab="pat">拍一拍</button><button class="sticker-tab-btn" data-tab="image">图片</button></div>
+                <div id="stickerContentArea"><div class="sticker-grid" id="stickerGridMy"></div><div class="sticker-grid" id="stickerGridLover" style="display:none;"></div><div id="patQuickListInSticker" style="display:none;"></div><div id="imageShareInSticker" style="display:none;"><div class="image-share-area"><button class="btn-sm btn-ghost" id="btnAddImageInSticker"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> 选择图片发送</button><div class="image-share-hint">选择后将直接作为消息发送</div></div></div></div>
                 <div class="sticker-batch-info" id="stickerBatchInfo" style="display:none;"></div>
                 <div class="sticker-batch-actions" id="stickerBatchActions"><button class="btn-confirm-delete" id="btnConfirmBatchDelete">确认删除所选</button><button class="btn-cancel-batch" id="btnCancelBatch">取消</button></div>
                 <div class="sticker-panel-footer" id="stickerPanelFooter"><button class="btn-sm btn-ghost" id="btnAddSticker"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> 批量添加表情</button><button class="btn-sm btn-ghost" id="btnBatchDeleteSticker">🗑 批量删除</button></div>
@@ -4972,6 +5043,8 @@ body.dark-mode .user-letter-content .letter-body p {
             userMsgCount = 0;
         let stickerPanelTab = 'my';
         let stickerBatchMode = false, stickerBatchSelected = new Set();
+        let multisendItems = []; // 连发队列：[{id, text}]
+        let multisendActive = false; // 连发预览窗格是否开启
         let letterSendHistory = [],
             letterReceiveHistory = [],
             pendingReplies = [],
@@ -5153,7 +5226,12 @@ body.dark-mode .user-letter-content .letter-body p {
         const replyDelayMinValEl = $('replyDelayMinValue'), replyDelayMaxValEl = $('replyDelayMaxValue'), activeReplyIntValEl = $('activeReplyIntervalValue');
         const btnEnableNotifEl = $('btnEnableNotifications'), notificationStatusEl = $('notificationStatus');
         const btnToggleKeepAliveEl = $('btnToggleKeepAlive'), keepAliveStatusEl = $('keepAliveStatus');
-        const btnImage = $('btnImage'),
+        const btnMultiSend = $('btnMultiSend'),
+            multisendPanel = $('multisendPanel'),
+            multisendList = $('multisendList'),
+            multisendAddBtn = $('multisendAddBtn'),
+            multisendClose = $('multisendClose'),
+            btnAddImageInSticker = $('btnAddImageInSticker'),
             btnSticker = $('btnSticker'),
             stickerPanel = $('stickerPanel'),
             btnAddSticker = $('btnAddSticker'),
@@ -5557,6 +5635,14 @@ body.dark-mode .user-letter-content .letter-body p {
 
         function sendUserMsg(text) { if (!text.trim()) return; text = text.trim().substring(0, 2000); const msg = { mid: _nextMsgId(), sender: 'user', type: 'text', text, time: Date.now() }; if (pendingQuote) { msg.quote = { text: pendingQuote.text, sender: pendingQuote.sender, quoteMid: pendingQuote.quoteMid }; pendingQuote = null; quotePreviewBar.classList.remove('show'); quotePreviewText.textContent = ''; } chatHistory.push(msg); saveHistory(); saveLastActive(); checkDate(); appendBubble('user', text, msg.time, true, 'text', null, msg.quote || null, msg.annotation || null, msg.mid); messageInput.value = ''; messageInput.focus(); userMsgCount++; saveStatusData(); checkStatusChangeOnMsg(); showTyping(); scheduleReply(); }
 
+        // ===== 连发功能 =====
+        function openMultisendPanel() { multisendActive = true; multisendPanel.classList.add('show'); renderMultisendList(); messageInput.focus(); }
+        function closeMultisendPanel() { multisendActive = false; multisendPanel.classList.remove('show'); }
+        function addMultisendItem() { multisendItems.push({ id: Date.now() + Math.random(), text: '' }); renderMultisendList(); const inputs = multisendList.querySelectorAll('input'); if (inputs.length) inputs[inputs.length - 1].focus(); }
+        function removeMultisendItem(id) { multisendItems = multisendItems.filter(it => it.id !== id); renderMultisendList(); }
+        function renderMultisendList() { multisendList.innerHTML = ''; if (!multisendItems.length) { multisendList.innerHTML = '<div class="multisend-empty">点击下方加号添加要连发的内容</div>'; return; } multisendItems.forEach((item, idx) => { const row = document.createElement('div'); row.className = 'multisend-item'; const num = document.createElement('span'); num.className = 'multisend-item-num'; num.textContent = (idx + 1) + '.'; const input = document.createElement('input'); input.type = 'text'; input.className = 'multisend-item-input'; input.value = item.text; input.placeholder = '输入第 ' + (idx + 1) + ' 条内容...'; input.maxLength = 2000; input.addEventListener('input', () => { item.text = input.value; }); input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addMultisendItem(); } }); const del = document.createElement('button'); del.className = 'multisend-item-del'; del.title = '删除'; del.innerHTML = '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>'; del.addEventListener('click', () => removeMultisendItem(item.id)); row.appendChild(num); row.appendChild(input); row.appendChild(del); multisendList.appendChild(row); }); }
+        function sendMultisend() { const texts = multisendItems.map(it => it.text.trim()).filter(t => t); if (!texts.length) { toast('请先添加内容'); return; } /* 逐条发出，但仅触发一次回复（1-4条） */ texts.forEach(t => { t = t.substring(0, 2000); const msg = { mid: _nextMsgId(), sender: 'user', type: 'text', text: t, time: Date.now() }; chatHistory.push(msg); saveHistory(); saveLastActive(); checkDate(); appendBubble('user', t, msg.time, true, 'text', null, null, null, msg.mid); userMsgCount++; }); saveStatusData(); checkStatusChangeOnMsg(); showTyping(); scheduleReply(); multisendItems = []; multisendActive = false; multisendPanel.classList.remove('show'); messageInput.value = ''; messageInput.focus(); }
+
         function sendLoverMsgs(isActive) { removeTyping();
     if (_replyLock) return;
     if (!wordBank.length && !loverStickerBank.length) return;
@@ -5804,7 +5890,7 @@ function _doScrollToMsg(targetId) {
 
         function renderStickerPanel() { renderStickerContent(); }
 
-        function renderStickerContent() { const myGrid = document.getElementById('stickerGridMy'); const loverGrid = document.getElementById('stickerGridLover'); const patArea = document.getElementById('patQuickListInSticker'); const batchActions = document.getElementById('stickerBatchActions'); myGrid.style.display = stickerPanelTab === 'my' ? 'flex' : 'none'; loverGrid.style.display = stickerPanelTab === 'lover' ? 'flex' : 'none'; patArea.style.display = stickerPanelTab === 'pat' ? 'flex' : 'none'; if (stickerPanelTab === 'pat') { patArea.style.flexDirection = 'column'; batchActions.style.display = 'none'; btnBatchDeleteSticker.style.display = 'none'; } else { btnBatchDeleteSticker.style.display = 'inline-flex'; batchActions.style.display = stickerBatchMode ? 'flex' : 'none'; } if (stickerPanelTab === 'my') { if (stickerBank.length > 20) { renderStickerGridSplit(myGrid, stickerBank); } else { renderStickerGrid(myGrid, stickerBank); } } else if (stickerPanelTab === 'lover') renderStickerGrid(loverGrid, loverStickerBank); else if (stickerPanelTab === 'pat') { patArea.innerHTML = ''; if (!patUserBank.length) { patArea.innerHTML = '<div class="sticker-empty">还没有拍一拍内容，去设置里添加吧</div>'; return; } patUserBank.forEach(template => { const item = document.createElement('div'); item.className = 'pat-quick-item'; const preview = formatPatContent(template, true); item.textContent = preview; item.title = preview; item.addEventListener('click', () => { sendQuickPat(template); }); patArea.appendChild(item); }); } }
+        function renderStickerContent() { const myGrid = document.getElementById('stickerGridMy'); const loverGrid = document.getElementById('stickerGridLover'); const patArea = document.getElementById('patQuickListInSticker'); const imageArea = document.getElementById('imageShareInSticker'); const batchActions = document.getElementById('stickerBatchActions'); myGrid.style.display = stickerPanelTab === 'my' ? 'flex' : 'none'; loverGrid.style.display = stickerPanelTab === 'lover' ? 'flex' : 'none'; patArea.style.display = stickerPanelTab === 'pat' ? 'flex' : 'none'; imageArea.style.display = stickerPanelTab === 'image' ? 'block' : 'none'; if (stickerPanelTab === 'pat') { patArea.style.flexDirection = 'column'; batchActions.style.display = 'none'; btnBatchDeleteSticker.style.display = 'none'; } else if (stickerPanelTab === 'image') { batchActions.style.display = 'none'; btnBatchDeleteSticker.style.display = 'none'; } else { btnBatchDeleteSticker.style.display = 'inline-flex'; batchActions.style.display = stickerBatchMode ? 'flex' : 'none'; } if (stickerPanelTab === 'my') { if (stickerBank.length > 20) { renderStickerGridSplit(myGrid, stickerBank); } else { renderStickerGrid(myGrid, stickerBank); } } else if (stickerPanelTab === 'lover') renderStickerGrid(loverGrid, loverStickerBank); else if (stickerPanelTab === 'pat') { patArea.innerHTML = ''; if (!patUserBank.length) { patArea.innerHTML = '<div class="sticker-empty">还没有拍一拍内容，去设置里添加吧</div>'; return; } patUserBank.forEach(template => { const item = document.createElement('div'); item.className = 'pat-quick-item'; const preview = formatPatContent(template, true); item.textContent = preview; item.title = preview; item.addEventListener('click', () => { sendQuickPat(template); }); patArea.appendChild(item); }); } }
 
         function renderStickerGrid(grid, bank) { grid.style.flexDirection = ''; grid.style.gap = ''; grid.style.maxHeight = ''; grid.innerHTML = ''; if (!bank.length) { grid.innerHTML = '<div class="sticker-empty">空空的</div>'; return; } bank.forEach((b64, idx) => { const item = createStickerItem(b64, bank); grid.appendChild(item); }); }
 
@@ -5813,7 +5899,7 @@ function _doScrollToMsg(targetId) {
         function createStickerItem(b64, bank) { const item = document.createElement('div'); item.className = 'sticker-item'; if (stickerBatchMode) { item.classList.add('batch-mode'); if (stickerBatchSelected.has(b64)) item.classList.add('batch-selected'); const img = document.createElement('img'); img.src = b64; img.style.pointerEvents = 'none'; item.appendChild(img); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'sticker-batch-checkbox'; cb.checked = stickerBatchSelected.has(b64); cb.addEventListener('change', () => { if (cb.checked) { stickerBatchSelected.add(b64); item.classList.add('batch-selected'); } else { stickerBatchSelected.delete(b64); item.classList.remove('batch-selected'); } }); item.appendChild(cb); item.addEventListener('click', (e) => { if (e.target === cb) return; cb.checked = !cb.checked; if (cb.checked) { stickerBatchSelected.add(b64); item.classList.add('batch-selected'); } else { stickerBatchSelected.delete(b64); item.classList.remove('batch-selected'); } }); } else { const img = document.createElement('img'); img.src = b64; item.appendChild(img); item.addEventListener('click', () => { sendSticker(b64); closeStickerPanel(); }); } return item; }
 
         function toggleStickerBatchMode() {
-            if (stickerPanelTab === 'pat') return;
+            if (stickerPanelTab === 'pat' || stickerPanelTab === 'image') return;
             stickerBatchMode = !stickerBatchMode;
             if (!stickerBatchMode) stickerBatchSelected.clear();
             btnBatchDeleteSticker.textContent = stickerBatchMode ? '退出批量' : '🗑 批量删除';
@@ -5860,8 +5946,8 @@ function _doScrollToMsg(targetId) {
             closeStickerPanel(); 
             if (Math.random() < 0.3) setTimeout(() => doPat(false), 2000 + Math.random() * 3000); 
         }
-        stickerTabs.forEach(btn => { btn.addEventListener('click', () => { stickerPanelTab = btn.dataset.tab; stickerTabs.forEach(b => b.classList.remove('active')); btn.classList.add('active'); stickerBatchMode = false; stickerBatchSelected.clear(); btnBatchDeleteSticker.textContent = '🗑 批量删除'; renderStickerPanel(); if (stickerPanelTab === 'pat') { btnAddSticker.style.display = 'none'; } else { btnAddSticker.style.display = 'inline-flex'; } }); });
-        btnAddSticker.addEventListener('click', () => { if (stickerPanelTab === 'pat') return; stickerFileInput.click(); });
+        stickerTabs.forEach(btn => { btn.addEventListener('click', () => { stickerPanelTab = btn.dataset.tab; stickerTabs.forEach(b => b.classList.remove('active')); btn.classList.add('active'); stickerBatchMode = false; stickerBatchSelected.clear(); btnBatchDeleteSticker.textContent = '🗑 批量删除'; renderStickerPanel(); if (stickerPanelTab === 'pat' || stickerPanelTab === 'image') { btnAddSticker.style.display = 'none'; } else { btnAddSticker.style.display = 'inline-flex'; } }); });
+        btnAddSticker.addEventListener('click', () => { if (stickerPanelTab === 'pat' || stickerPanelTab === 'image') return; stickerFileInput.click(); });
         btnBatchDeleteSticker.addEventListener('click', toggleStickerBatchMode);
         const btnConfirmBatchDelete = document.getElementById('btnConfirmBatchDelete');
         const btnCancelBatch = document.getElementById('btnCancelBatch');
@@ -6943,8 +7029,8 @@ function _doScrollToMsg(targetId) {
             btnPatResetUser.addEventListener('click', () => { resetActivePatBank(); });
             btnPatResetLover.addEventListener('click', () => { resetActivePatBank(); });
             btnPatExportTxt.addEventListener('click', exportPatTxt);
-            btnSend.addEventListener('click', () => { const t = messageInput.value; if (t.trim()) sendUserMsg(t); });
-            messageInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = messageInput.value; if (t.trim()) sendUserMsg(t); } });
+            btnSend.addEventListener('click', () => { if (multisendActive && multisendItems.length > 0) { sendMultisend(); return; } const t = messageInput.value; if (t.trim()) sendUserMsg(t); });
+            messageInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (multisendActive && multisendItems.length > 0) { sendMultisend(); return; } const t = messageInput.value; if (t.trim()) sendUserMsg(t); } });
             btnSettings.addEventListener('click', openModal);
             btnDarkMode.addEventListener('click', toggleDarkMode);
             btnCloseModal.addEventListener('click', () => closeModal(false));
@@ -7245,9 +7331,13 @@ function _doScrollToMsg(targetId) {
                 console.warn('Notification error:', e);
             } 
         });
-            btnImage.addEventListener('click', () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.addEventListener('change', () => { const f = inp.files[0]; if (f) compressImage(f, 400, 0.8, b64 => sendImage(b64)); }); inp.click(); });
+            btnAddImageInSticker.addEventListener('click', () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.addEventListener('change', () => { const f = inp.files[0]; if (f) compressImage(f, 400, 0.8, b64 => sendImage(b64)); }); inp.click(); });
+            // 连发按钮：开启/关闭连发预览窗格
+            btnMultiSend.addEventListener('click', () => { if (multisendPanel.classList.contains('show')) { closeMultisendPanel(); } else { openMultisendPanel(); } });
+            multisendClose.addEventListener('click', closeMultisendPanel);
+            multisendAddBtn.addEventListener('click', addMultisendItem);
             stickerFileInput.addEventListener('change', () => { if (stickerFileInput.files.length) addStickers(stickerFileInput.files); stickerFileInput.value = ''; });
-            window.addEventListener('click', e => { if (!stickerPanel.contains(e.target) && e.target !== btnSticker && !btnSticker.contains(e.target)) closeStickerPanel(); if (!msgContextMenu.contains(e.target)) hideContextMenu(); });
+            window.addEventListener('click', e => { if (multisendPanel.classList.contains('show') && !multisendPanel.contains(e.target) && e.target !== btnMultiSend && !btnMultiSend.contains(e.target)) closeMultisendPanel(); if (!stickerPanel.contains(e.target) && e.target !== btnSticker && !btnSticker.contains(e.target)) closeStickerPanel(); if (!msgContextMenu.contains(e.target)) hideContextMenu(); });
             headerAvatarImg.addEventListener('error', () => headerAvatarImg.src = DEFAULT_AVATAR_LOVER);
             loverAvatarPreviewImg.addEventListener('error', () => loverAvatarPreviewImg.src = DEFAULT_AVATAR_LOVER);
             userAvatarPreviewImg.addEventListener('error', () => userAvatarPreviewImg.src = DEFAULT_AVATAR_USER);
