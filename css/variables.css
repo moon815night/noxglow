@@ -1,0 +1,126 @@
+/* ===== variables.css =====
+   主题变量定义：浅色模式 :root 与深色模式 body.dark-mode 的 CSS 变量。
+   包含颜色、阴影、圆角、字体、过渡等设计 token。
+   修复：补充 --text-muted 变量（原本被引用但未定义）。
+   ============================ */
+
+:root {
+    --bg: #FCEFF0;
+    --msg-area-bg: #FEF7F8;
+    --user-bubble-hex: #FDE1E5;
+    --user-bubble-opacity: 1;
+    --lover-bubble-hex: #E2F3FF;
+    --lover-bubble-opacity: 1;
+    --header-bg: #fffefb;
+    --input-bg: #fffefb;
+    --text-dark: #4a4458;
+    --text-medium: #5e5666;
+    --text-light: #8a8294;
+    --text-muted: #8a8294;
+    --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --radius-sm: 10px;
+    --radius-lg: 22px;
+    --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', -apple-system, sans-serif;
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --status-bg: #E6F4FD;
+    --status-text: #4a4458;
+    --highlight-flash: rgba(255, 255, 255, 1);
+    --body-bg-gradient: radial-gradient(ellipse at 30% 20%, #fef0f2 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 60%, #f0f4f8 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 80%, #fdf2f3 0%, transparent 50%);
+    --border-subtle: #f5ecee;
+    --border-input: #ede2e6;
+    --modal-bg: #fffdfc;
+    --card-bg: #fefafb;
+    --overlay-bg: rgba(60, 40, 45, 0.35);
+    --icon-btn-bg: #f5f0f2;
+    --icon-btn-hover-bg: #ede5e8;
+    --icon-btn-active-bg: #e5dce0;
+    --icon-btn-color: #5e5560;
+    --icon-btn-hover-color: #3a333c;
+    --btn-ghost-bg: #f5f0f2;
+    --btn-ghost-color: #7a6f77;
+    --btn-ghost-hover-bg: #ebe2e5;
+    --scrollbar-thumb: #e8dce0;
+    --date-divider-color: #bfb2ba;
+    --date-divider-line: #ede0e4;
+    --date-divider-bg: rgba(254, 250, 251, 0.8);
+    --system-msg-color: #b5aab5;
+    --system-msg-bg: rgba(245, 240, 242, 0.7);
+    --typing-dot-bg: #b0c8d8;
+    --quote-block-bg: rgba(0, 0, 0, 0.06);
+    --quote-block-border: rgba(0, 0, 0, 0.15);
+    --annotation-block-bg: rgba(0, 0, 0, 0.03);
+    --wordbank-list-bg: #fffefd;
+    --wordbank-item-border: #faf3f5;
+    --wordbank-item-hover-bg: #fefafb;
+    --daily-sign-card-bg: #fffdfc;
+    --letter-detail-content-color: #000;
+    --imd-bottom-pane-bg: #fffefd;
+    --imd-list-item-bg: #fefafb;
+    --imd-list-item-hover-bg: #fef5f6;
+    --imd-list-item-selected-bg: #fef0f2;
+    --letter-paper-bg-user: #ffffff;
+    --letter-paper-bg-lover: #ffffff;
+    --letter-paper-border-user: #d8c8b8;
+    --letter-paper-border-lover: #c8d0e0;
+    --letter-signature-color: #8a7d85;
+    --letter-body-color: #4a3f44;
+}
+body.dark-mode {
+    --bg: #1e2028;
+    --msg-area-bg: #23252d;
+    --user-bubble-hex: #4a2d38;
+    --lover-bubble-hex: #2a3543;
+    --header-bg: #23252d;
+    --input-bg: #23252d;
+    --text-dark: #c8ccd4;
+    --text-medium: #a8acb4;
+    --text-light: #787880;
+    --text-muted: #787880;
+    --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.18);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.22);
+    --status-bg: #2a3543;
+    --status-text: #c8ccd4;
+    --highlight-flash: rgba(255, 255, 255, 1);
+    --body-bg-gradient: #1a1c22;
+    --border-subtle: #2e3038;
+    --border-input: #383a44;
+    --modal-bg: #282a32;
+    --card-bg: #2a2c34;
+    --overlay-bg: rgba(0, 0, 0, 0.55);
+    --icon-btn-bg: #2e3038;
+    --icon-btn-hover-bg: #3a3c46;
+    --icon-btn-active-bg: #444650;
+    --icon-btn-color: #a0a4b0;
+    --icon-btn-hover-color: #c8ccd4;
+    --btn-ghost-bg: #2e3038;
+    --btn-ghost-color: #a0a4b0;
+    --btn-ghost-hover-bg: #3a3c46;
+    --scrollbar-thumb: #3a3c46;
+    --date-divider-color: #6a6d78;
+    --date-divider-line: #383a44;
+    --date-divider-bg: rgba(35, 37, 45, 0.85);
+    --system-msg-color: #7a7d88;
+    --system-msg-bg: rgba(40, 42, 50, 0.75);
+    --typing-dot-bg: #5a6a7a;
+    --quote-block-bg: rgba(255, 255, 255, 0.05);
+    --quote-block-border: rgba(255, 255, 255, 0.12);
+    --annotation-block-bg: rgba(255, 255, 255, 0.03);
+    --wordbank-list-bg: #2a2c34;
+    --wordbank-item-border: #2e3038;
+    --wordbank-item-hover-bg: #30323a;
+    --daily-sign-card-bg: #282a32;
+    --letter-detail-content-color: #d0d4dc;
+    --imd-bottom-pane-bg: #2a2c34;
+    --imd-list-item-bg: #2a2c34;
+    --imd-list-item-hover-bg: #30323a;
+    --imd-list-item-selected-bg: #353740;
+    --letter-paper-bg-user: #2a2a30;
+    --letter-paper-bg-lover: #2a2a30;
+    --letter-paper-border-user: #5a5560;
+    --letter-paper-border-lover: #555a68;
+    --letter-signature-color: #9a95a4;
+    --letter-body-color: #c8ccd4;
+}
