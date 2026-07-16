@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <link rel="stylesheet" href="style.css?v=20260716c">
+    <link rel="stylesheet" href="style.css?v=20260716d">
 </head>
 <body>
     <div class="app-container" id="appContainer">
@@ -240,7 +240,7 @@
     line-height: 1.55;
 }</pre></details></div></div></div>
                         <div class="setting-section"><span class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 8 12 14 22 8"/></svg> 信纸颜色设置</span><div style="display:flex;flex-direction:column;gap:10px;"><div><span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8a7d85;text-transform:uppercase;letter-spacing:0.5px;font-family:var(--font);margin-bottom:6px;">你的信纸</span><div class="setting-row"><span>背景色</span><input type="color" id="colorLetterBgUser" value="#ffffff"><span class="color-swatch" id="swatchLetterBgUser" style="background:#ffffff;"></span></div><div class="setting-row"><span>边框色</span><input type="color" id="colorLetterBorderUser" value="#d8c8b8"><span class="color-swatch" id="swatchLetterBorderUser" style="background:#d8c8b8;"></span></div></div><div><span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8a7d85;text-transform:uppercase;letter-spacing:0.5px;font-family:var(--font);margin-bottom:6px;">对方的信纸</span><div class="setting-row"><span>背景色</span><input type="color" id="colorLetterBgLover" value="#ffffff"><span class="color-swatch" id="swatchLetterBgLover" style="background:#ffffff;"></span></div><div class="setting-row"><span>边框色</span><input type="color" id="colorLetterBorderLover" value="#c8d0e0"><span class="color-swatch" id="swatchLetterBorderLover" style="background:#c8d0e0;"></span></div></div></div></div>
-                        <div class="setting-section"><span class="section-label"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> 聊天背景图</span><div class="bg-preview" id="bgPreview"></div><div style="display:flex; gap:8px; margin-top:8px;"><button class="btn-sm btn-pink" id="btnUploadBg"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>上传背景</button><button class="btn-sm btn-ghost" id="btnResetBg"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>恢复默认</button></div><input type="file" id="bgFileInput" accept="image/*" style="display:none;"></div>
+                        <div class="setting-section"><span class="section-label"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> 聊天背景图</span><div class="bg-preview" id="bgPreview"></div><div style="display:flex; gap:8px; margin-top:8px;"><button class="btn-sm btn-pink" id="btnUploadBg"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>上传背景</button><button class="btn-sm btn-ghost" id="btnResetBg"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>恢复默认</button></div><input type="file" id="bgFileInput" accept="image/*" style="display:none;"><div class="bg-preset-section" style="margin-top:10px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:var(--text-medium);">背景预设</span><button class="btn-sm btn-pink" id="btnSaveBgPreset" style="padding:5px 10px;font-size:11.5px;"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>保存当前为预设</button></div><div class="bg-preset-list" id="bgPresetList" style="display:flex;gap:8px;flex-wrap:wrap;"></div><div class="bg-preset-empty" id="bgPresetEmpty" style="font-size:11.5px;color:var(--text-light);text-align:center;padding:8px 0;">暂无预设，上传背景后可保存以便快速切换</div></div></div>
                         <div class="setting-section"><span class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 回复策略</span><div style="display:flex;flex-direction:column;gap:12px;">
                             <div class="reply-strategy-group"><div class="reply-strategy-label"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg>被动回复间隔</div><div class="reply-strategy-row"><span>最短间隔</span><input type="range" id="replyDelayMin" min="5" max="60" value="10"><span class="reply-strategy-value" id="replyDelayMinValue">10s</span></div><div class="reply-strategy-row"><span>最长间隔</span><input type="range" id="replyDelayMax" min="30" max="180" value="60"><span class="reply-strategy-value" id="replyDelayMaxValue">60s</span></div></div>
                             <div class="reply-strategy-group"><div class="reply-strategy-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>主动回复间隔</div><div class="reply-strategy-row"><span>主动发消息</span><input type="range" id="activeReplyInterval" min="30" max="1440" value="60"><span class="reply-strategy-value" id="activeReplyIntervalValue">60min</span></div></div>
@@ -259,10 +259,10 @@
     </div>
     <div class="letter-notify-overlay" id="letterNotifyOverlay" style="display:none;"><div class="letter-notify-card"><div class="letter-notify-msg">有一封来自爱人的回信~</div><div style="display:flex;gap:12px;width:100%;"><button class="btn-sm btn-ghost" id="btnLaterSign" style="flex:1;">稍后签收</button><button class="btn-sm btn-pink" id="btnReadNow" style="flex:1;">立即阅读</button></div></div></div>
     <div id="toastContainer"></div>
-    <script src="data.js?v=20260716c"></script>
+    <script src="data.js?v=20260716d"></script>
     <script>
     (function() {
-        const STORAGE_KEYS = { wordbank: 'pc_wordbank_v23', wordbankGroups: 'pc_wordbank_groups_v1', loverNickname: 'pc_lover_nick_v23', loverAvatar: 'pc_lover_av_v23', userNickname: 'pc_user_nick_v23', userAvatar: 'pc_user_av_v23', history: 'pc_history_v23', lastActive: 'pc_last_active_v23', pageBg: 'pc_page_bg_v23', msgAreaBg: 'pc_msg_bg_v23', userBubbleHex: 'pc_user_hex_v23', userBubbleOpacity: 'pc_user_op_v23', userBubbleFont: 'pc_user_font_v1', loverBubbleHex: 'pc_lover_hex_v23', loverBubbleOpacity: 'pc_lover_op_v23', loverBubbleFont: 'pc_lover_font_v1', stickers: 'pc_stickers_v18', bgImage: 'pc_bg_image_v17', dailySignDate: 'pc_dailysign_date_v1', dailySignIdx: 'pc_dailysign_idx_v1', dailyStatusIdx: 'pc_dailystatus_idx_v1', dailyNetQuote: 'pc_dailynet_quote_v1', tideData: 'pc_tide_data_v2', patUserContent: 'pc_pat_user_v1', patLoverContent: 'pc_pat_lover_v1', patUserBank: 'pc_pat_user_bank_v2', patLoverBank: 'pc_pat_lover_bank_v2', loverStatus: 'pc_lover_status_v1', statusBank: 'pc_status_bank_v1', userMsgCount: 'pc_user_msg_count_v1', loverStickers: 'pc_lover_stickers_v1', lastDateDisplay: 'pc_last_date_display_v1', letterSendHistory: 'pc_letter_send_v1', letterReceiveHistory: 'pc_letter_recv_v1', pendingReplies: 'pc_letter_pending_v1', importantDays: 'pc_important_days_v2', importantDaysBgIndex: 'pc_imd_bg_idx_v2', darkMode: 'pc_dark_mode_v1', letterPaperBgUser: 'pc_letter_paper_bg_user_v1', letterPaperBgLover: 'pc_letter_paper_bg_lover_v1', letterPaperBorderUser: 'pc_letter_paper_border_user_v1', letterPaperBorderLover: 'pc_letter_paper_border_lover_v1', replyDelayMin: 'pc_reply_delay_min_v1', replyDelayMax: 'pc_reply_delay_max_v1', activeReplyInterval: 'pc_active_reply_interval_v1', keepAliveEnabled: 'pc_keep_alive_v1', bubbleCustomCss: 'pc_bubble_custom_css_v1', stickerUsage: 'pc_sticker_usage_v1', customDailySigns: 'pc_custom_daily_signs_v1', deletedDefaultSigns: 'pc_deleted_default_signs_v1', callConfig: 'pc_call_config_v1' };
+        const STORAGE_KEYS = { wordbank: 'pc_wordbank_v23', wordbankGroups: 'pc_wordbank_groups_v1', loverNickname: 'pc_lover_nick_v23', loverAvatar: 'pc_lover_av_v23', userNickname: 'pc_user_nick_v23', userAvatar: 'pc_user_av_v23', history: 'pc_history_v23', lastActive: 'pc_last_active_v23', pageBg: 'pc_page_bg_v23', msgAreaBg: 'pc_msg_bg_v23', userBubbleHex: 'pc_user_hex_v23', userBubbleOpacity: 'pc_user_op_v23', userBubbleFont: 'pc_user_font_v1', loverBubbleHex: 'pc_lover_hex_v23', loverBubbleOpacity: 'pc_lover_op_v23', loverBubbleFont: 'pc_lover_font_v1', stickers: 'pc_stickers_v18', bgImage: 'pc_bg_image_v17', dailySignDate: 'pc_dailysign_date_v1', dailySignIdx: 'pc_dailysign_idx_v1', dailyStatusIdx: 'pc_dailystatus_idx_v1', dailyNetQuote: 'pc_dailynet_quote_v1', tideData: 'pc_tide_data_v2', patUserContent: 'pc_pat_user_v1', patLoverContent: 'pc_pat_lover_v1', patUserBank: 'pc_pat_user_bank_v2', patLoverBank: 'pc_pat_lover_bank_v2', loverStatus: 'pc_lover_status_v1', statusBank: 'pc_status_bank_v1', userMsgCount: 'pc_user_msg_count_v1', loverStickers: 'pc_lover_stickers_v1', lastDateDisplay: 'pc_last_date_display_v1', letterSendHistory: 'pc_letter_send_v1', letterReceiveHistory: 'pc_letter_recv_v1', pendingReplies: 'pc_letter_pending_v1', importantDays: 'pc_important_days_v2', importantDaysBgIndex: 'pc_imd_bg_idx_v2', darkMode: 'pc_dark_mode_v1', letterPaperBgUser: 'pc_letter_paper_bg_user_v1', letterPaperBgLover: 'pc_letter_paper_bg_lover_v1', letterPaperBorderUser: 'pc_letter_paper_border_user_v1', letterPaperBorderLover: 'pc_letter_paper_border_lover_v1', replyDelayMin: 'pc_reply_delay_min_v1', replyDelayMax: 'pc_reply_delay_max_v1', activeReplyInterval: 'pc_active_reply_interval_v1', keepAliveEnabled: 'pc_keep_alive_v1', bubbleCustomCss: 'pc_bubble_custom_css_v1', stickerUsage: 'pc_sticker_usage_v1', customDailySigns: 'pc_custom_daily_signs_v1', deletedDefaultSigns: 'pc_deleted_default_signs_v1', callConfig: 'pc_call_config_v1', bgPresets: 'pc_bg_presets_v1' };
         const FEATURE_ICONS = { systemSettings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>', statusManager: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4.5"/><rect x="14" y="8" width="9" height="8" rx="4"/></svg>', patpat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="8.5" r="3.8"/><circle cx="17.5" cy="8.5" r="3.8"/><path d="M6.5 12.3 Q12 17 17.5 12.3"/></svg>', dailySign: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>', tide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>', dataManagement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5v-13"/><path d="M5 12c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="15" x2="13.5" y2="15"/></svg>', mailbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 8 12 14 22 8"/></svg>', importantDays: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15l2 2 4-4"/></svg>', messageStats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="6" height="12" rx="1.5"/><rect x="12" y="3" width="6" height="15" rx="1.5"/><circle cx="6" cy="4" r="1.2"/><circle cx="15" cy="1.5" r="1.2"/></svg>', wordbankManager: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' };
         function setModalIcon(pageKey) { const iconHtml = FEATURE_ICONS[pageKey] || FEATURE_ICONS.systemSettings; modalTitleIcon.innerHTML = iconHtml; }
         const PERIOD_QUOTES = [];
@@ -565,9 +565,40 @@
         function compressImage(file, maxDim, quality, cb) { if (!file.type.startsWith('image/')) return toast('仅支持图片'); if (file.size > 5 * 1024 * 1024) return toast('图片不超过5MB'); const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); let w = img.width,
                     h = img.height; if (w > maxDim || h > maxDim) { const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r); } c.width = w; c.height = h; const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h); cb(c.toDataURL('image/jpeg', quality)); }; img.src = reader.result; }; reader.readAsDataURL(file); }
 
-        function applyBgImage() { if (bgImage) { messagesArea.style.backgroundImage = `url(${bgImage})`; messagesArea.style.backgroundColor = 'transparent'; } else { messagesArea.style.backgroundImage = 'none'; messagesArea.style.backgroundColor = msgAreaBg; } if (bgPreview) bgPreview.style.backgroundImage = bgImage ? `url(${bgImage})` : 'none'; }
+        function applyBgImage() { const eff = window.__effColors || {}; const areaBg = eff.msgAreaBg || msgAreaBg; if (bgImage) { messagesArea.style.backgroundImage = `url(${bgImage})`; messagesArea.style.backgroundColor = 'transparent'; } else { messagesArea.style.backgroundImage = 'none'; messagesArea.style.backgroundColor = areaBg; } if (bgPreview) bgPreview.style.backgroundImage = bgImage ? `url(${bgImage})` : 'none'; }
 
-        function applyAllColors() { document.documentElement.style.setProperty('--bg', pageBg); document.documentElement.style.setProperty('--msg-area-bg', msgAreaBg); document.documentElement.style.setProperty('--user-bubble-hex', userBubbleHex); document.documentElement.style.setProperty('--user-bubble-opacity', userBubbleOpacity); document.documentElement.style.setProperty('--lover-bubble-hex', loverBubbleHex); document.documentElement.style.setProperty('--lover-bubble-opacity', loverBubbleOpacity); document.documentElement.style.setProperty('--user-bubble-font', userBubbleFontHex); document.documentElement.style.setProperty('--lover-bubble-font', loverBubbleFontHex); document.documentElement.style.setProperty('--letter-paper-bg-user', letterPaperBgUser); document.documentElement.style.setProperty('--letter-paper-bg-lover', letterPaperBgLover); document.documentElement.style.setProperty('--letter-paper-border-user', letterPaperBorderUser); document.documentElement.style.setProperty('--letter-paper-border-lover', letterPaperBorderLover); appContainer.style.background = pageBg; applyBgImage(); updateAllBubbleColors(); updateTypingDotsColor(); updateDateDividerBg();
+        function applyAllColors() {
+            // 深色模式：用暗色预设统一覆盖用户浅色自定义，保证布局/背景/气泡/字体都切到暗色；
+            // 切回浅色时恢复用户原始配置。用户自定义值不丢失（仍保存在变量与 storage 中）。
+            const dark = darkMode;
+            const effPageBg = dark ? '#1e2028' : pageBg;
+            const effMsgAreaBg = dark ? '#23252d' : msgAreaBg;
+            const effUserBubbleHex = dark ? '#4a2d38' : userBubbleHex;
+            const effLoverBubbleHex = dark ? '#2a3543' : loverBubbleHex;
+            const effUserBubbleOpacity = dark ? 1 : userBubbleOpacity;
+            const effLoverBubbleOpacity = dark ? 1 : loverBubbleOpacity;
+            const effUserBubbleFontHex = dark ? '#f0d4dc' : userBubbleFontHex;
+            const effLoverBubbleFontHex = dark ? '#d0d8e4' : loverBubbleFontHex;
+            const effLetterPaperBgUser = dark ? '#2a2a30' : letterPaperBgUser;
+            const effLetterPaperBgLover = dark ? '#2a2a30' : letterPaperBgLover;
+            const effLetterPaperBorderUser = dark ? '#5a5560' : letterPaperBorderUser;
+            const effLetterPaperBorderLover = dark ? '#555a68' : letterPaperBorderLover;
+            document.documentElement.style.setProperty('--bg', effPageBg);
+            document.documentElement.style.setProperty('--msg-area-bg', effMsgAreaBg);
+            document.documentElement.style.setProperty('--user-bubble-hex', effUserBubbleHex);
+            document.documentElement.style.setProperty('--user-bubble-opacity', effUserBubbleOpacity);
+            document.documentElement.style.setProperty('--lover-bubble-hex', effLoverBubbleHex);
+            document.documentElement.style.setProperty('--lover-bubble-opacity', effLoverBubbleOpacity);
+            document.documentElement.style.setProperty('--user-bubble-font', effUserBubbleFontHex);
+            document.documentElement.style.setProperty('--lover-bubble-font', effLoverBubbleFontHex);
+            document.documentElement.style.setProperty('--letter-paper-bg-user', effLetterPaperBgUser);
+            document.documentElement.style.setProperty('--letter-paper-bg-lover', effLetterPaperBgLover);
+            document.documentElement.style.setProperty('--letter-paper-border-user', effLetterPaperBorderUser);
+            document.documentElement.style.setProperty('--letter-paper-border-lover', effLetterPaperBorderLover);
+            appContainer.style.background = effPageBg;
+            // 暂存有效值供 updateAllBubbleColors / applyBgImage 使用
+            window.__effColors = { userBubbleHex: effUserBubbleHex, userBubbleOpacity: effUserBubbleOpacity, userBubbleFontHex: effUserBubbleFontHex, loverBubbleHex: effLoverBubbleHex, loverBubbleOpacity: effLoverBubbleOpacity, loverBubbleFontHex: effLoverBubbleFontHex, msgAreaBg: effMsgAreaBg };
+            applyBgImage(); updateAllBubbleColors(); updateTypingDotsColor(); updateDateDividerBg();
             // 应用气泡形状和字体（来自 pc_bubble_state_v1）
             try {
                 const bs = JSON.parse(localStorage.getItem('pc_bubble_state_v1') || '{}');
@@ -584,20 +615,27 @@
                 }
             } catch (e) {} }
 
-        function updateAllBubbleColors() { 
+        function updateAllBubbleColors() {
+            const eff = window.__effColors || {};
+            const uHex = eff.userBubbleHex || userBubbleHex;
+            const uOp = eff.userBubbleOpacity != null ? eff.userBubbleOpacity : userBubbleOpacity;
+            const uFont = eff.userBubbleFontHex || userBubbleFontHex;
+            const lHex = eff.loverBubbleHex || loverBubbleHex;
+            const lOp = eff.loverBubbleOpacity != null ? eff.loverBubbleOpacity : loverBubbleOpacity;
+            const lFont = eff.loverBubbleFontHex || loverBubbleFontHex;
     messagesArea.querySelectorAll('.msg-row.user .msg-bubble').forEach(b => {
-        b.style.backgroundColor = hexToRgba(userBubbleHex, userBubbleOpacity);
-        b.style.color = userBubbleFontHex;
-    }); 
+        b.style.backgroundColor = hexToRgba(uHex, uOp);
+        b.style.color = uFont;
+    });
     messagesArea.querySelectorAll('.msg-row.lover .msg-bubble').forEach(b => {
-        b.style.backgroundColor = hexToRgba(loverBubbleHex, loverBubbleOpacity);
-        b.style.color = loverBubbleFontHex;
-    }); 
+        b.style.backgroundColor = hexToRgba(lHex, lOp);
+        b.style.color = lFont;
+    });
 }
 
-        function updateTypingDotsColor() { if (typingIndicatorEl) { const dots = typingIndicatorEl.querySelector('.typing-dots'); if (dots) dots.style.backgroundColor = hexToRgba(loverBubbleHex, loverBubbleOpacity); } }
+        function updateTypingDotsColor() { const eff = window.__effColors || {}; const lHex = eff.loverBubbleHex || loverBubbleHex; const lOp = eff.loverBubbleOpacity != null ? eff.loverBubbleOpacity : loverBubbleOpacity; if (typingIndicatorEl) { const dots = typingIndicatorEl.querySelector('.typing-dots'); if (dots) dots.style.backgroundColor = hexToRgba(lHex, lOp); } }
 
-        function updateDateDividerBg() { messagesArea.querySelectorAll('.date-divider span').forEach(s => s.style.background = bgImage ? 'rgba(254,250,251,0.8)' : msgAreaBg); }
+        function updateDateDividerBg() { const eff = window.__effColors || {}; const areaBg = eff.msgAreaBg || msgAreaBg; const dividerBg = darkMode ? 'rgba(35,37,45,0.85)' : 'rgba(254,250,251,0.8)'; messagesArea.querySelectorAll('.date-divider span').forEach(s => s.style.background = bgImage ? dividerBg : areaBg); }
 
         function syncWordBankFromGroups() { wordBank.splice(0, wordBank.length); wordBankGroups.forEach(g => { if (g.items && g.items.length) wordBank.push(...g.items); }); } function saveWordBankGroups() { safeSetItem(STORAGE_KEYS.wordbankGroups, JSON.stringify(wordBankGroups)); syncWordBankFromGroups(); safeSetItem(STORAGE_KEYS.wordbank, JSON.stringify(wordBank)); }
 
@@ -650,13 +688,13 @@
 
         function saveDarkMode() { safeSetItem(STORAGE_KEYS.darkMode, darkMode ? '1' : '0'); }
 
-        function toggleDarkMode() { darkMode = !darkMode; if (darkMode) { document.body.classList.add('dark-mode'); } else { document.body.classList.remove('dark-mode'); } updateDarkModeIcon(); saveDarkMode(); updateAllBubbleColors(); updateTypingDotsColor(); updateDateDividerBg(); toast(darkMode ? '🌙 已切换为深色模式' : '☀️ 已切换为浅色模式'); }
+        function toggleDarkMode() { darkMode = !darkMode; if (darkMode) { document.body.classList.add('dark-mode'); } else { document.body.classList.remove('dark-mode'); } updateDarkModeIcon(); saveDarkMode(); applyAllColors(); toast(darkMode ? '🌙 已切换为深色模式' : '☀️ 已切换为浅色模式'); }
 
         function updateDarkModeIcon() { const svg = btnDarkMode.querySelector('svg'); if (darkMode) { svg.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'; btnDarkMode.title = '切换为浅色模式'; } else { svg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'; btnDarkMode.title = '切换为深色模式'; } }
 
 
 
-        function loadSettings() { const get = (k, d) => localStorage.getItem(k) || d; const savedGroups = get(STORAGE_KEYS.wordbankGroups, null); if (savedGroups !== null) { try { const parsed = JSON.parse(savedGroups); if (Array.isArray(parsed) && parsed.length > 0) { wordBankGroups = parsed; wordBankGroups.forEach(g => { if (g.collapsed === undefined) g.collapsed = true; }); } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } catch(e) { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } else { const oldBank = get(STORAGE_KEYS.wordbank, null); if (oldBank !== null) { try { const parsed = JSON.parse(oldBank); if (Array.isArray(parsed) && parsed.length > 0) { wordBankGroups = [{ name: '默认', items: parsed, collapsed: true }]; } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } catch(e) { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } syncWordBankFromGroups(); loverNickname = get(STORAGE_KEYS.loverNickname, 'lover'); loverAvatar = get(STORAGE_KEYS.loverAvatar, DEFAULT_AVATAR_LOVER); userNickname = get(STORAGE_KEYS.userNickname, '我'); userAvatar = get(STORAGE_KEYS.userAvatar, DEFAULT_AVATAR_USER); try { chatHistory = JSON.parse(get(STORAGE_KEYS.history, '[]')); if (!Array.isArray(chatHistory)) chatHistory = []; } catch (e) { chatHistory = []; } chatHistory.forEach(m => { if (m.sender == 'user' && m.read === undefined) { m.read = true; } if (!m.mid) { m.mid = _nextMsgId(); } }); chatHistory.forEach(m => { if (m.quote && m.quote.msgIndex !== undefined && !m.quote.quoteMid) { const target = chatHistory[m.quote.msgIndex]; if (target && target.mid) { m.quote.quoteMid = target.mid; } } }); pageBg = get(STORAGE_KEYS.pageBg, '#FCEFF0'); msgAreaBg = get(STORAGE_KEYS.msgAreaBg, '#FEF7F8'); userBubbleHex = get(STORAGE_KEYS.userBubbleHex, '#FDE1E5'); userBubbleOpacity = parseFloat(get(STORAGE_KEYS.userBubbleOpacity, '1')); loverBubbleHex = get(STORAGE_KEYS.loverBubbleHex, '#E2F3FF'); loverBubbleOpacity = parseFloat(get(STORAGE_KEYS.loverBubbleOpacity, '1')); userBubbleFontHex = get(STORAGE_KEYS.userBubbleFont, '#4a3f44'); loverBubbleFontHex = get(STORAGE_KEYS.loverBubbleFont, '#3f454a'); if (isNaN(userBubbleOpacity) || userBubbleOpacity < 0.1) userBubbleOpacity = 1; if (isNaN(loverBubbleOpacity) || loverBubbleOpacity < 0.1) loverBubbleOpacity = 1; bgImage = get(STORAGE_KEYS.bgImage, null) || null; patUserContent = get(STORAGE_KEYS.patUserContent, '{user}拍了拍{lover}'); patLoverContent = get(STORAGE_KEYS.patLoverContent, '{lover}拍了拍{user}'); letterPaperBgUser = get(STORAGE_KEYS.letterPaperBgUser, '#ffffff'); letterPaperBgLover = get(STORAGE_KEYS.letterPaperBgLover, '#ffffff'); letterPaperBorderUser = get(STORAGE_KEYS.letterPaperBorderUser, '#d8c8b8'); letterPaperBorderLover = get(STORAGE_KEYS.letterPaperBorderLover, '#c8d0e0'); /* 加载回复策略设置 */ replyDelayMin = parseInt(get(STORAGE_KEYS.replyDelayMin, '10')) || 10; replyDelayMax = parseInt(get(STORAGE_KEYS.replyDelayMax, '60')) || 60; activeReplyInterval = parseInt(get(STORAGE_KEYS.activeReplyInterval, '60')) || 60; keepAliveEnabled = get(STORAGE_KEYS.keepAliveEnabled, 'false') === 'true'; /* 加载气泡自定义CSS */ const savedCss = get(STORAGE_KEYS.bubbleCustomCss, ''); if (savedCss) { let styleEl = document.getElementById('bubbleCustomStyle'); if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'bubbleCustomStyle'; document.head.appendChild(styleEl); } styleEl.textContent = savedCss; const ta = document.getElementById('bubbleCustomCss'); if (ta) ta.value = savedCss; } loadStickers();  loadStickerUsage(); loadTideData(); loadPatBanks(); loadStatusData(); loadLetterData();  loadImportantDays(); loadDarkMode();  }
+        function loadSettings() { const get = (k, d) => localStorage.getItem(k) || d; const savedGroups = get(STORAGE_KEYS.wordbankGroups, null); if (savedGroups !== null) { try { const parsed = JSON.parse(savedGroups); if (Array.isArray(parsed) && parsed.length > 0) { wordBankGroups = parsed; wordBankGroups.forEach(g => { if (g.collapsed === undefined) g.collapsed = true; }); } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } catch(e) { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } else { const oldBank = get(STORAGE_KEYS.wordbank, null); if (oldBank !== null) { try { const parsed = JSON.parse(oldBank); if (Array.isArray(parsed) && parsed.length > 0) { wordBankGroups = [{ name: '默认', items: parsed, collapsed: true }]; } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } catch(e) { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } else { wordBankGroups = [{ name: '默认', items: [...DEFAULT_WORDBANK], collapsed: true }]; } } syncWordBankFromGroups(); loverNickname = get(STORAGE_KEYS.loverNickname, 'lover'); loverAvatar = get(STORAGE_KEYS.loverAvatar, DEFAULT_AVATAR_LOVER); userNickname = get(STORAGE_KEYS.userNickname, '我'); userAvatar = get(STORAGE_KEYS.userAvatar, DEFAULT_AVATAR_USER); try { chatHistory = JSON.parse(get(STORAGE_KEYS.history, '[]')); if (!Array.isArray(chatHistory)) chatHistory = []; } catch (e) { chatHistory = []; } chatHistory.forEach(m => { if (m.sender == 'user' && m.read === undefined) { m.read = true; } if (!m.mid) { m.mid = _nextMsgId(); } }); chatHistory.forEach(m => { if (m.quote && m.quote.msgIndex !== undefined && !m.quote.quoteMid) { const target = chatHistory[m.quote.msgIndex]; if (target && target.mid) { m.quote.quoteMid = target.mid; } } }); pageBg = get(STORAGE_KEYS.pageBg, '#FCEFF0'); msgAreaBg = get(STORAGE_KEYS.msgAreaBg, '#FEF7F8'); userBubbleHex = get(STORAGE_KEYS.userBubbleHex, '#FDE1E5'); userBubbleOpacity = parseFloat(get(STORAGE_KEYS.userBubbleOpacity, '1')); loverBubbleHex = get(STORAGE_KEYS.loverBubbleHex, '#E2F3FF'); loverBubbleOpacity = parseFloat(get(STORAGE_KEYS.loverBubbleOpacity, '1')); userBubbleFontHex = get(STORAGE_KEYS.userBubbleFont, '#4a3f44'); loverBubbleFontHex = get(STORAGE_KEYS.loverBubbleFont, '#3f454a'); if (isNaN(userBubbleOpacity) || userBubbleOpacity < 0.1) userBubbleOpacity = 1; if (isNaN(loverBubbleOpacity) || loverBubbleOpacity < 0.1) loverBubbleOpacity = 1; bgImage = get(STORAGE_KEYS.bgImage, null) || null; patUserContent = get(STORAGE_KEYS.patUserContent, '{user}拍了拍{lover}'); patLoverContent = get(STORAGE_KEYS.patLoverContent, '{lover}拍了拍{user}'); letterPaperBgUser = get(STORAGE_KEYS.letterPaperBgUser, '#ffffff'); letterPaperBgLover = get(STORAGE_KEYS.letterPaperBgLover, '#ffffff'); letterPaperBorderUser = get(STORAGE_KEYS.letterPaperBorderUser, '#d8c8b8'); letterPaperBorderLover = get(STORAGE_KEYS.letterPaperBorderLover, '#c8d0e0'); /* 加载回复策略设置 */ replyDelayMin = parseInt(get(STORAGE_KEYS.replyDelayMin, '10')) || 10; replyDelayMax = parseInt(get(STORAGE_KEYS.replyDelayMax, '60')) || 60; activeReplyInterval = parseInt(get(STORAGE_KEYS.activeReplyInterval, '60')) || 60; keepAliveEnabled = get(STORAGE_KEYS.keepAliveEnabled, 'false') === 'true'; /* 加载气泡自定义CSS */ const savedCss = get(STORAGE_KEYS.bubbleCustomCss, ''); if (savedCss) { let styleEl = document.getElementById('bubbleCustomStyle'); if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'bubbleCustomStyle'; document.head.appendChild(styleEl); } styleEl.textContent = savedCss; const ta = document.getElementById('bubbleCustomCss'); if (ta) ta.value = savedCss; } loadStickers();  loadStickerUsage(); loadTideData(); loadPatBanks(); loadStatusData(); loadLetterData();  loadImportantDays(); loadDarkMode(); loadBgPresets();  }
 
         function saveWordbank() { safeSetItem(STORAGE_KEYS.wordbankGroups, JSON.stringify(wordBankGroups)); safeSetItem(STORAGE_KEYS.wordbank, JSON.stringify(wordBank)); }
 
@@ -690,7 +728,7 @@
 
         function checkDate() { const last = chatHistory.length >= 2 ? chatHistory[chatHistory.length - 2] : null; if (chatHistory.length >= 1) { const lastMsg = chatHistory[chatHistory.length - 1]; if (lastMsg.type === 'system') { const prevMsg = chatHistory.length >= 2 ? chatHistory[chatHistory.length - 2] : null; if ((!prevMsg || fdate(new Date(lastMsg.time)) !== fdate(new Date(prevMsg.time))) && chatHistory.length >= 1) appendDateDiv(fdate(new Date(lastMsg.time))); } else if ((!last || fdate(new Date(chatHistory[chatHistory.length - 1].time)) !== fdate(new Date(last.time))) && chatHistory.length >= 1) appendDateDiv(fdate(new Date(chatHistory[chatHistory.length - 1].time))); else if (chatHistory.length === 1) appendDateDiv(fdate(new Date(chatHistory[0].time))); } }
 
-        function appendDateDiv(txt) { const d = document.createElement('div'); d.className = 'date-divider'; const s = document.createElement('span'); s.textContent = txt; s.style.background = bgImage ? 'rgba(254,250,251,0.8)' : msgAreaBg; d.appendChild(s); messagesArea.appendChild(d); }
+        function appendDateDiv(txt) { const d = document.createElement('div'); d.className = 'date-divider'; const s = document.createElement('span'); s.textContent = txt; const eff = window.__effColors || {}; const areaBg = eff.msgAreaBg || msgAreaBg; const dividerBg = darkMode ? 'rgba(35,37,45,0.85)' : 'rgba(254,250,251,0.8)'; s.style.background = bgImage ? dividerBg : areaBg; d.appendChild(s); messagesArea.appendChild(d); }
 
         function appendBubble(sender, text, time, anim = true, type = 'text', content = null, quote = null, annotation = null, mid = null) {
     const row = document.createElement('div');
@@ -1355,7 +1393,7 @@ function _doScrollToMsg(targetId) {
             });
         }
         function showSystemSettings() { hideAllPages();
-                systemSettingsPage.style.display = 'flex'; modalTitleText.textContent = '系统设置'; setModalIcon('systemSettings'); setTimeout(initSettingCollapse, 50); applyColorUI(); updateWordbankUI();
+                systemSettingsPage.style.display = 'flex'; modalTitleText.textContent = '系统设置'; setModalIcon('systemSettings'); setTimeout(initSettingCollapse, 50); applyColorUI(); updateWordbankUI(); renderBgPresets();
                 replyDelayMinEl.value = replyDelayMin; replyDelayMinValEl.textContent = replyDelayMin + 's';
                 replyDelayMaxEl.value = replyDelayMax; replyDelayMaxValEl.textContent = replyDelayMax + 's';
                 activeReplyIntEl.value = activeReplyInterval; activeReplyIntValEl.textContent = activeReplyInterval + 'min';
@@ -1908,6 +1946,58 @@ function _doScrollToMsg(targetId) {
         function handleBgUpload(file) { if (!file) return; compressImage(file, 800, 0.8, b64 => { bgImage = b64; applyBgImage(); dirty(); toast('背景已预览'); }); }
 
         function resetBg() { bgImage = null; applyBgImage(); dirty(); toast('背景已恢复默认'); }
+
+        // ===== 背景预设：保存上传过的背景图，便于下次快速切换 =====
+        let bgPresets = [];
+        function loadBgPresets() { try { bgPresets = JSON.parse(localStorage.getItem(STORAGE_KEYS.bgPresets)) || []; } catch (e) { bgPresets = []; } if (!Array.isArray(bgPresets)) bgPresets = []; }
+        function saveBgPresets() { safeSetItem(STORAGE_KEYS.bgPresets, JSON.stringify(bgPresets)); }
+        function renderBgPresets() {
+            const list = document.getElementById('bgPresetList');
+            const empty = document.getElementById('bgPresetEmpty');
+            if (!list || !empty) return;
+            list.innerHTML = '';
+            if (bgPresets.length === 0) { empty.style.display = 'block'; return; }
+            empty.style.display = 'none';
+            bgPresets.forEach((p, i) => {
+                const item = document.createElement('div');
+                item.className = 'bg-preset-item';
+                item.title = '点击应用，长按或点 × 删除';
+                item.style.cssText = 'position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid var(--border-subtle);background-image:url(' + p.image + ');background-size:cover;background-position:center;flex-shrink:0;';
+                const del = document.createElement('button');
+                del.textContent = '×';
+                del.style.cssText = 'position:absolute;top:1px;right:1px;width:18px;height:18px;border:none;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;font-size:13px;line-height:16px;text-align:center;cursor:pointer;padding:0;';
+                del.title = '删除此预设';
+                del.addEventListener('click', (ev) => { ev.stopPropagation(); deleteBgPreset(i); });
+                item.addEventListener('click', () => applyBgPreset(i));
+                item.appendChild(del);
+                list.appendChild(item);
+            });
+        }
+        function saveCurrentBgPreset() {
+            if (!bgImage) { toast('请先上传背景图再保存预设'); return; }
+            // 去重：相同图片不重复保存
+            if (bgPresets.some(p => p.image === bgImage)) { toast('该背景已是预设'); return; }
+            bgPresets.push({ image: bgImage, createdAt: Date.now() });
+            // 限制最多 12 个预设，超出删除最早的
+            if (bgPresets.length > 12) bgPresets = bgPresets.slice(-12);
+            saveBgPresets();
+            renderBgPresets();
+            toast('已保存为背景预设');
+        }
+        function applyBgPreset(i) {
+            const p = bgPresets[i];
+            if (!p || !p.image) return;
+            bgImage = p.image;
+            applyBgImage();
+            dirty();
+            toast('已切换至该背景预设');
+        }
+        function deleteBgPreset(i) {
+            bgPresets.splice(i, 1);
+            saveBgPresets();
+            renderBgPresets();
+            toast('已删除该背景预设');
+        }
             // ... (其余所有原有函数保持不变，由于篇幅限制此处省略但它们都在原代码中完整保留)
 
         function getPeriodDaysSet() { const days = new Set(); for (const [key, val] of Object.entries(tideData)) { if (val && val.period) days.add(key); } return days; }
@@ -2239,6 +2329,8 @@ function _doScrollToMsg(targetId) {
             rangeLoverOpacity.addEventListener('input', onColorChange); if (colorUserFont) colorUserFont.addEventListener('input', onColorChange); if (colorLoverFont) colorLoverFont.addEventListener('input', onColorChange); if (colorLetterBgUser) colorLetterBgUser.addEventListener('input', onColorChange); if (colorLetterBgLover) colorLetterBgLover.addEventListener('input', onColorChange); if (colorLetterBorderUser) colorLetterBorderUser.addEventListener('input', onColorChange); if (colorLetterBorderLover) colorLetterBorderLover.addEventListener('input', onColorChange);             btnUploadBg.addEventListener('click', () => bgFileInput.click());
             bgFileInput.addEventListener('change', () => { const f = bgFileInput.files[0]; if (f) handleBgUpload(f); bgFileInput.value = ''; });
             btnResetBg.addEventListener('click', resetBg);
+            const btnSaveBgPreset = document.getElementById('btnSaveBgPreset');
+            if (btnSaveBgPreset) btnSaveBgPreset.addEventListener('click', saveCurrentBgPreset);
             // 气泡自定义CSS按钮
             const bubbleShapePreset = document.getElementById('bubbleShapePreset');
             const bubbleFontFamilyEl = document.getElementById('bubbleFontFamily');
