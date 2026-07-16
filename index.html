@@ -5559,17 +5559,30 @@ body.dark-mode .user-letter-content .letter-body p {
 
         function sendLoverMsgs(isActive) { removeTyping();
     if (_replyLock) return;
-    if (!wordBank.length && !loverStickerBank.length) return; 
+    if (!wordBank.length && !loverStickerBank.length) return;
     _replyLock = true;
-    const count = Math.floor(Math.random() * 5) + 1; 
-    const msgs = []; 
-    for (let i = 0; i < count; i++) { 
-        let msgData; 
+    // 每次回复为1-4句话（一条一条输出）
+    const count = Math.floor(Math.random() * 4) + 1;
+    const msgs = [];
+    for (let i = 0; i < count; i++) {
+        let msgData;
         if (loverStickerBank.length > 0 && Math.random() < 0.1) {
-            msgData = { type: 'sticker', content: loverStickerBank[Math.floor(Math.random() * loverStickerBank.length)], text: '' }; 
+            msgData = { type: 'sticker', content: loverStickerBank[Math.floor(Math.random() * loverStickerBank.length)], text: '' };
         } else if (wordBank.length > 0) {
-            msgData = { type: 'text', text: wordBank[Math.floor(Math.random() * wordBank.length)] }; 
-        } else continue; 
+            // 文字字卡：5%概率将1-4张字卡用逗号组合成一句话，95%概率为单张字卡
+            let text;
+            if (Math.random() < 0.05) {
+                const combineCount = Math.floor(Math.random() * 4) + 1;
+                const parts = [];
+                for (let j = 0; j < combineCount; j++) {
+                    parts.push(wordBank[Math.floor(Math.random() * wordBank.length)]);
+                }
+                text = parts.join('，');
+            } else {
+                text = wordBank[Math.floor(Math.random() * wordBank.length)];
+            }
+            msgData = { type: 'text', text: text };
+        } else continue;
         let quote = null; 
         if (Math.random() < 0.20) { 
             const userMsgsWithIndex = []; 
